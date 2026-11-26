@@ -156,6 +156,44 @@ Mean over folds; no neighbour predictors, loss = none. skill = 1 − RMSE / RMSE
 
 change % = 100 × (RMSE / reference RMSE − 1), RMSE averaged over folds; DM < 0: the variant is more accurate than the reference.
 
+### (i) New predictors (ventilation, dry days, 3-day fire sums and changes, upwind fire) vs the earlier set
+
+| h | comparison | RMSE | reference RMSE | change % | DM |
+|---:|---|---:|---:|---:|---|
+| 1 | Ridge | 7.880 | 7.969 | -1.118 | -1.98* |
+| 1 | LightGBM | 7.656 | 7.731 | -0.978 | -2.05* |
+| 1 | XGBoost | 7.743 | 7.809 | -0.853 | -1.76 |
+| 1 | CatBoost | 7.657 | 7.589 | 0.896 | 0.96 |
+| 1 | RF | 8.072 | 8.143 | -0.861 | -2.31* |
+| 1 | ExtraTrees | 8.235 | 8.293 | -0.699 | -2.71** |
+| 1 | Ridge + LightGBM | 7.490 | 7.568 | -1.033 | -2.80** |
+| 1 | Ridge + XGBoost | 7.530 | 7.604 | -0.976 | -2.73** |
+| 1 | Ridge + CatBoost | 7.522 | 7.538 | -0.215 | -1.23 |
+| 1 | Ridge + RF | 7.690 | 7.787 | -1.242 | -3.03** |
+| 1 | Ridge + ExtraTrees | 7.767 | 7.849 | -1.051 | -2.95** |
+| 3 | Ridge | 13.891 | 13.994 | -0.736 | -1.80 |
+| 3 | LightGBM | 14.195 | 14.420 | -1.561 | -2.14* |
+| 3 | XGBoost | 13.919 | 14.168 | -1.758 | -2.24* |
+| 3 | CatBoost | 14.108 | 14.332 | -1.565 | -2.10* |
+| 3 | RF | 13.839 | 13.922 | -0.601 | -1.41 |
+| 3 | ExtraTrees | 14.069 | 14.123 | -0.387 | -1.79 |
+| 3 | Ridge + LightGBM | 13.595 | 13.732 | -0.996 | -2.02* |
+| 3 | Ridge + XGBoost | 13.473 | 13.623 | -1.106 | -2.09* |
+| 3 | Ridge + CatBoost | 13.616 | 13.745 | -0.935 | -1.87 |
+| 3 | Ridge + RF | 13.548 | 13.647 | -0.725 | -1.88 |
+| 3 | Ridge + ExtraTrees | 13.653 | 13.731 | -0.568 | -1.86 |
+| 7 | Ridge | 17.197 | 17.218 | -0.125 | 0.10 |
+| 7 | LightGBM | 18.670 | 18.706 | -0.193 | -0.39 |
+| 7 | XGBoost | 18.519 | 18.681 | -0.869 | -0.65 |
+| 7 | CatBoost | 19.456 | 19.060 | 2.080 | 2.53* |
+| 7 | RF | 17.242 | 17.265 | -0.134 | -0.88 |
+| 7 | ExtraTrees | 17.677 | 17.723 | -0.258 | -1.39 |
+| 7 | Ridge + LightGBM | 17.094 | 17.085 | 0.055 | 0.45 |
+| 7 | Ridge + XGBoost | 17.023 | 17.046 | -0.135 | 0.30 |
+| 7 | Ridge + CatBoost | 17.417 | 17.237 | 1.041 | 2.57* |
+| 7 | Ridge + RF | 16.745 | 16.731 | 0.086 | 0.31 |
+| 7 | Ridge + ExtraTrees | 16.995 | 16.976 | 0.110 | 0.55 |
+
 ### (ii) Upwind/downwind neighbour-station PM2.5 (nbw) vs none
 
 | h | comparison | RMSE | reference RMSE | change % | DM |
@@ -307,7 +345,20 @@ Ridge weight w in w × ridge + (1 − w) × tree (final pair per lead time):
 
 ### (viii) Country-level fire counts removed
 
-_Not run yet._
+| h | comparison | RMSE | reference RMSE | change % | DM |
+|---:|---|---:|---:|---:|---|
+| 1 | Ridge | 7.830 | 7.880 | -0.644 | -2.03* |
+| 1 | LightGBM | 7.709 | 7.656 | 0.692 | 1.61 |
+| 1 | XGBoost | 7.707 | 7.743 | -0.462 | -0.83 |
+| 1 | RF | 8.091 | 8.072 | 0.226 | 1.33 |
+| 3 | Ridge | 13.668 | 13.891 | -1.605 | -1.72 |
+| 3 | LightGBM | 14.103 | 14.195 | -0.646 | -1.25 |
+| 3 | XGBoost | 13.898 | 13.919 | -0.150 | -0.94 |
+| 3 | RF | 13.697 | 13.839 | -1.026 | -2.06* |
+| 7 | Ridge | 17.166 | 17.197 | -0.179 | -0.43 |
+| 7 | LightGBM | 18.711 | 18.670 | 0.218 | 0.96 |
+| 7 | XGBoost | 18.672 | 18.519 | 0.828 | 0.94 |
+| 7 | RF | 17.374 | 17.242 | 0.762 | 1.48 |
 
 ## 3. Final test (January–June 2026, run once)
 

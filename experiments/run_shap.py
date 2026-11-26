@@ -10,7 +10,7 @@ on 2019-2024 and explained on 2025.
   shap/ensemble_h{h}.csv      final ensemble vs its two members, coarse and concept level
 Part B (test, after run_final_test.py): the final ensemble trained on 2019-2025 explains Jan-Jun 2026.
   shap/test2026_{coarse,concept}_h{h}.csv
-Figures: results/shap/fig_*.png
+Figures: results/shap/fig_*.png; the two paper figures also as PDF in results/figures/
 
 RF/ExtraTrees SHAP is computed on 1,000 sampled rows; set PM25_SHAP_JOBS to limit worker processes.
     nohup python -u experiments/run_shap.py > results/shap.log 2>&1 &
@@ -102,24 +102,9 @@ def validation(df, st, horizons, final):
     pd.Series({h: CI[h].attrs["spearman"] for h in horizons}, name="mean_spearman_between_trees") \
         .to_csv(OUT / "rank_agreement.csv", index_label="h")
 
-    ax = G.T.plot(kind="bar", stacked=True, figsize=(7, 4), rot=0)
-    ax.set_ylabel("Share of mean |SHAP| (%)")
-    ax.set_xlabel("Forecast horizon")
-    ax.legend(bbox_to_anchor=(1, 1))
-    plt.tight_layout()
-    plt.savefig(OUT / "fig_coarse_importance.png", dpi=200)
-    plt.close()
-
-    fig, axs = plt.subplots(1, len(horizons), figsize=(5 * len(horizons), 6), sharey=True, squeeze=False)
-    order = CI[horizons[0]].index[::-1]
-    for ax, h in zip(axs[0], horizons):
-        I = CI[h].reindex(order)
-        ax.barh(I.index, I["Tree mean"], xerr=I["Tree SD"], color="#4C78A8", ecolor="grey")
-        ax.set_title(f"h = {h} day(s)")
-        ax.set_xlabel("Share of mean |SHAP| (%)")
-    plt.tight_layout()
-    plt.savefig(OUT / "fig_concept_importance.png", dpi=200)
-    plt.close()
+    import paper_figures as pf
+    pf.coarse_figure(G, (OUT, pf.FIG))
+    pf.concept_figure({h: CI[h] for h in horizons}, (OUT, pf.FIG))
 
     import shap
     for h in horizons:

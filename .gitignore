@@ -10,6 +10,9 @@ results/**
 !results/REPORT.md
 !results/shap/
 !results/shap/fig_*.png
+!results/figures/
+!results/figures/fig_*.pdf
+!results/figures/fig_*.png
 
 # Credentials — never commit
 .cdsapirc
@@ -26,4 +29,3 @@ __pycache__/
 .venv*/
 catboost_info/
 *.log
-results_migrated/

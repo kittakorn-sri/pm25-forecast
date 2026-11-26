@@ -32,12 +32,14 @@ experiments/             command-line scripts (each is resumable)
   final_selected.csv     the locked configuration used for the test period
   run_final_test.py      one-off evaluation on January–June 2026
   run_shap.py            feature importance (validation 2025 and test 2026)
+  paper_figures.py       paper figures as vector PDF (study-area map, SHAP bar charts)
+  make_map.py            study-area map (Natural Earth borders, downloaded once)
   make_report.py         collects everything into results/REPORT.md
   migrate_results.py     copies results of the earlier notebook-based code into this layout
 notebooks/
   01_build_database.ipynb   download and assemble the data, step by step
 data/                    station list; raw data and the database are not included (see data/README.md)
-results/                 written by the experiments (REPORT.md and SHAP figures are tracked)
+results/                 written by the experiments (REPORT.md and figures are tracked)
 ```
 
 ## Setup
@@ -67,6 +69,7 @@ make sensitivity     # sensitivity (iv), (v), (viii) -> results/sensitivity/
 make tuning          # sensitivity (vii)          -> results/tuning/
 make final           # test period, run once      -> results/final_test/
 make shap            # feature importance         -> results/shap/
+make figures         # paper figures (PDF)        -> results/figures/
 make report          # -> results/REPORT.md
 ```
 

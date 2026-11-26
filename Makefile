@@ -3,7 +3,7 @@ PY ?= python
 DB ?= data/pm25.db
 ARGS ?=
 
-.PHONY: setup walkforward legacy sensitivity tuning final shap report all clean-results
+.PHONY: setup walkforward legacy sensitivity tuning final shap figures report all
 
 setup:            ## install dependencies into the current environment
 	$(PY) -m pip install -r requirements.txt
@@ -26,7 +26,10 @@ final:            ## one-off evaluation on January-June 2026
 shap:             ## feature importance (validation 2025 and test 2026)
 	$(PY) -u experiments/run_shap.py --db $(DB) $(ARGS)
 
+figures:          ## paper figures as PDF (map + SHAP bar charts) -> results/figures/
+	$(PY) experiments/paper_figures.py --db $(DB)
+
 report:           ## results/REPORT.md
 	$(PY) experiments/make_report.py
 
-all: walkforward legacy sensitivity tuning final shap report
+all: walkforward legacy sensitivity tuning final shap figures report

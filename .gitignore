@@ -1,0 +1,28 @@
+# Data: raw files and the database are not redistributed (see data/README.md)
+data/*.db
+data/*.db-journal
+data/raw/**
+!data/raw/*/
+!data/raw/*/.gitkeep
+
+# Results: only the report and figures are tracked
+results/**
+!results/REPORT.md
+!results/shap/
+!results/shap/fig_*.png
+
+# Credentials — never commit
+.cdsapirc
+*.cdsapirc
+.env
+*.key
+*secret*
+*token*
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv*/
+catboost_info/
+*.log

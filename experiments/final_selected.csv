@@ -1,0 +1,10 @@
+h,role,ridge_target,ridge_logfire,tree,tree_b,tree_target,w,RMSE_cv
+1,ens,raw,False,lgbm,none,raw,0.5,7.49
+1,tree,,,lgbm,none,raw,0.0,7.656
+1,ridge,raw,False,,,,1.0,7.88
+3,ens,raw,False,xgb,none,raw,0.5,13.473
+3,tree,,,xgb,none,raw,0.0,13.919
+3,ridge,raw,False,,,,1.0,13.891
+7,ens,raw,False,rf,none,raw,0.5,16.745
+7,tree,,,rf,none,raw,0.0,17.242
+7,ridge,raw,False,,,,1.0,17.197

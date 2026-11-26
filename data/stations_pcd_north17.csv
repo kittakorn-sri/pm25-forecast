@@ -1,0 +1,18 @@
+station_code,station_name,province,subregion,location,site,first_valid
+35T,Chang Phueak,Chiang Mai,Upper north,"Chang Phueak, Mueang Chiang Mai, Chiang Mai",Chiang Mai Government Center,2021-01-01
+36T,Si Phum,Chiang Mai,Upper north,"Si Phum, Mueang Chiang Mai, Chiang Mai",Yupparaj Wittayalai School,2021-01-01
+37T,Phra Bat,Lampang,Upper north,"Phra Bat, Mueang Lampang, Lampang",Lampang Meteorological Station,2021-01-01
+38T,Sop Pat,Lampang,Upper north,"Sop Pat, Mae Moh, Lampang",Ban Sop Pat Health Promoting Hospital,2021-01-01
+39T,Ban Dong,Lampang,Upper north,"Ban Dong, Mae Moh, Lampang",Tha Si Health Promoting Hospital,2021-01-01
+40T,Mae Moh,Lampang,Upper north,"Mae Moh, Mae Moh, Lampang",Provincial Waterworks Office,2021-01-01
+57T,Wiang,Chiang Rai,Upper north,"Wiang, Mueang Chiang Rai, Chiang Rai",Provincial Natural Resources and Environment Office,2021-01-01
+73T,Wiang Phang Kham,Chiang Rai,Upper north,"Wiang Phang Kham, Mae Sai, Chiang Rai",Mae Sai District Health Office,2021-01-01
+58T,Chong Kham,Mae Hong Son,Upper north,"Chong Kham, Mueang Mae Hong Son, Mae Hong Son",Provincial Natural Resources and Environment Office,2021-01-01
+67T,Nai Wiang,Nan,Upper north,"Nai Wiang, Mueang Nan, Nan",Nan Town Municipality Office,2021-01-01
+75T,Huai Kon,Nan,Upper north,"Huai Kon, Chaloem Phra Kiat, Nan",Chaloem Phra Kiat Hospital,2021-01-01
+68T,Ban Klang,Lamphun,Upper north,"Ban Klang, Mueang Lamphun, Lamphun",Lamphun Meteorological Station,2021-01-01
+69T,Na Chak,Phrae,Upper north,"Na Chak, Mueang Phrae, Phrae",Phrae Meteorological Station,2021-01-01
+70T,Ban Tom,Phayao,Upper north,"Ban Tom, Mueang Phayao, Phayao",Phayao Provincial Stadium,2021-01-01
+76T,Mae Pa,Tak,Lower north,"Mae Pa, Mae Sot, Tak",Mae Sot Non-Formal Education Center,2021-01-02
+86T,Nai Mueang,Phitsanulok,Lower north,"Nai Mueang, Mueang Phitsanulok, Phitsanulok",Chom Nan Park,2021-01-01
+92T,Tha It,Uttaradit,Lower north,"Tha It, Mueang Uttaradit, Uttaradit",Maha Mongkhon Park,2021-06-23

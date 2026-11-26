@@ -423,9 +423,33 @@ Ridge weight w in w × ridge + (1 − w) × tree (final pair per lead time):
 
 Concept share = mean |sum of SHAP values within the concept| as % of the total. Tree mean/SD over CatBoost, XGBoost, LightGBM, RF and ExtraTrees.
 
+### Coarse groups (mean of five tree models, %)
+
+| group | h=1 | h=3 | h=7 |
+|---|---:|---:|---:|
+| PM2.5 history | 63.6 | 45.9 | 34.1 |
+| Fire | 21.0 | 28.9 | 28.9 |
+| Meteorology | 12.3 | 14.0 | 14.1 |
+| Calendar | 1.5 | 6.8 | 16.6 |
+| Station | 1.4 | 3.4 | 4.0 |
+| ENSO | 0.2 | 1.0 | 2.4 |
+
+Mean Spearman correlation of concept ranks between tree models: h=1 0.75, h=3 0.81, h=7 0.88
+
+### Coarse groups, mean |SHAP| in µg/m³, haze (Jan–Apr) vs other months
+
+| group | haze h=1 | haze h=3 | haze h=7 | non_haze h=1 | non_haze h=3 | non_haze h=7 | ratio h=1 | ratio h=3 | ratio h=7 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Calendar | 0.51 | 2.26 | 6.34 | 0.15 | 0.97 | 2.73 | 3.31 | 2.33 | 2.32 |
+| ENSO | 0.07 | 0.27 | 1.07 | 0.03 | 0.17 | 0.32 | 2.27 | 1.55 | 3.42 |
+| Fire | 4.83 | 7.48 | 8.86 | 3.45 | 4.93 | 5.59 | 1.40 | 1.52 | 1.58 |
+| Meteorology | 2.92 | 3.98 | 4.99 | 2.01 | 2.28 | 2.51 | 1.45 | 1.75 | 1.99 |
+| PM2.5 history | 13.82 | 11.02 | 9.79 | 10.94 | 8.63 | 7.26 | 1.26 | 1.28 | 1.35 |
+| Station | 0.34 | 0.95 | 1.33 | 0.24 | 0.60 | 0.79 | 1.44 | 1.59 | 1.70 |
+
 ### Concepts, h = 1 (%)
 
-|  | CatBoost | XGBoost | LightGBM | RF | ExtraTrees | Ridge | Tree mean | Tree SD | rank | n_feat |
+| concept | CatBoost | XGBoost | LightGBM | RF | ExtraTrees | Ridge | Tree mean | Tree SD | rank | n_feat |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | PM history | 51.5 | 66.8 | 65.7 | 70.6 | 43.3 | 38.7 | 59.6 | 11.6 | 1 | 10 |
 | Fire 200-400 km | 4.8 | 2.9 | 2.7 | 5.6 | 12.0 | 6.0 | 5.6 | 3.8 | 2 | 6 |
@@ -449,13 +473,28 @@ Concept share = mean |sum of SHAP values within the concept| as % of the total. 
 | ENSO | 0.5 | 0.2 | 0.2 | 0.1 | 0.1 | 0.1 | 0.2 | 0.1 | 20 | 2 |
 | Ventilation | 0.2 | 0.3 | 0.3 | 0.1 | 0.1 | 5.9 | 0.2 | 0.1 | 21 | 3 |
 
+Mean |SHAP| in µg/m³, haze vs non-haze season, h = 1 (top 10):
+
+| concept | haze | non_haze | ratio |
+|---|---:|---:|---:|
+| PM history | 13.82 | 10.94 | 1.26 |
+| Fire 200-400 km | 1.57 | 0.86 | 1.82 |
+| Upwind fire | 1.15 | 0.74 | 1.57 |
+| Humidity | 1.09 | 0.60 | 1.82 |
+| Fire 100-200 km | 1.00 | 0.60 | 1.68 |
+| Fire by country | 0.92 | 0.67 | 1.37 |
+| Rain | 0.88 | 0.89 | 0.98 |
+| Fire 50-100 km | 0.59 | 0.34 | 1.72 |
+| Calendar | 0.51 | 0.15 | 3.31 |
+| Wind | 0.49 | 0.16 | 3.08 |
+
 ### Concepts, h = 3 (%)
 
-|  | CatBoost | XGBoost | LightGBM | RF | ExtraTrees | Ridge | Tree mean | Tree SD | rank | n_feat |
+| concept | CatBoost | XGBoost | LightGBM | RF | ExtraTrees | Ridge | Tree mean | Tree SD | rank | n_feat |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | PM history | 36.2 | 46.8 | 44.6 | 47.3 | 28.2 | 17.5 | 40.6 | 8.2 | 1 | 10 |
 | Fire 200-400 km | 7.3 | 6.5 | 7.5 | 16.8 | 15.2 | 4.6 | 10.7 | 4.9 | 2 | 6 |
-| Fire by country | 6.9 | 5.3 | 5.1 | 5.9 | 10.0 | 12.2 | 6.6 | 2.0 | 3 | 8 |
+| Fire by country | 6.9 | 5.2 | 5.1 | 5.9 | 10.0 | 12.2 | 6.6 | 2.0 | 3 | 8 |
 | Calendar | 7.4 | 6.7 | 7.4 | 2.6 | 6.0 | 3.8 | 6.0 | 2.0 | 4 | 6 |
 | Humidity | 6.7 | 2.9 | 3.8 | 3.0 | 7.5 | 11.8 | 4.8 | 2.1 | 5 | 6 |
 | Pressure | 3.7 | 4.9 | 4.5 | 3.5 | 2.8 | 2.0 | 3.9 | 0.8 | 6 | 4 |
@@ -475,9 +514,24 @@ Concept share = mean |sum of SHAP values within the concept| as % of the total. 
 | Fire 0-25 km | 0.4 | 0.3 | 0.3 | 0.3 | 0.5 | 1.4 | 0.4 | 0.1 | 20 | 6 |
 | Ventilation | 0.5 | 0.4 | 0.4 | 0.2 | 0.3 | 7.5 | 0.4 | 0.1 | 21 | 3 |
 
+Mean |SHAP| in µg/m³, haze vs non-haze season, h = 3 (top 10):
+
+| concept | haze | non_haze | ratio |
+|---|---:|---:|---:|
+| PM history | 11.02 | 8.63 | 1.28 |
+| Fire 200-400 km | 3.52 | 1.78 | 1.98 |
+| Calendar | 2.26 | 0.97 | 2.33 |
+| Fire by country | 1.98 | 1.26 | 1.57 |
+| Humidity | 1.72 | 0.77 | 2.24 |
+| Fire 100-200 km | 1.23 | 0.65 | 1.89 |
+| Temperature/radiation | 1.20 | 0.65 | 1.85 |
+| Pressure | 1.17 | 0.78 | 1.49 |
+| Upwind fire | 1.10 | 0.72 | 1.53 |
+| Station | 0.95 | 0.60 | 1.59 |
+
 ### Concepts, h = 7 (%)
 
-|  | CatBoost | XGBoost | LightGBM | RF | ExtraTrees | Ridge | Tree mean | Tree SD | rank | n_feat |
+| concept | CatBoost | XGBoost | LightGBM | RF | ExtraTrees | Ridge | Tree mean | Tree SD | rank | n_feat |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | PM history | 24.7 | 33.3 | 33.8 | 32.6 | 25.0 | 8.4 | 29.9 | 4.6 | 1 | 10 |
 | Fire 200-400 km | 9.3 | 11.9 | 12.0 | 29.0 | 15.5 | 8.1 | 15.5 | 7.8 | 2 | 6 |
@@ -490,7 +544,7 @@ Concept share = mean |sum of SHAP values within the concept| as % of the total. 
 | Fire 100-200 km | 1.2 | 2.2 | 1.8 | 3.4 | 7.0 | 2.2 | 3.1 | 2.3 | 9 | 6 |
 | Upwind fire | 3.0 | 1.9 | 1.6 | 2.2 | 3.4 | 2.4 | 2.4 | 0.8 | 10 | 10 |
 | ENSO | 3.2 | 2.4 | 3.1 | 0.8 | 0.7 | 0.3 | 2.0 | 1.2 | 11 | 2 |
-| Wind | 1.9 | 1.8 | 2.1 | 1.2 | 1.1 | 1.4 | 1.7 | 0.4 | 12 | 12 |
+| Wind | 1.9 | 1.8 | 2.1 | 1.2 | 1.1 | 1.4 | 1.6 | 0.4 | 12 | 12 |
 | Fire 50-100 km | 2.0 | 1.1 | 1.1 | 0.5 | 3.2 | 1.4 | 1.6 | 1.0 | 13 | 6 |
 | Soil moisture | 2.0 | 0.7 | 1.2 | 0.8 | 1.1 | 1.9 | 1.2 | 0.5 | 14 | 3 |
 | Fire 25-50 km | 1.0 | 1.6 | 1.7 | 0.4 | 0.9 | 0.6 | 1.1 | 0.5 | 15 | 6 |
@@ -499,11 +553,26 @@ Concept share = mean |sum of SHAP values within the concept| as % of the total. 
 | Dry days | 1.4 | 0.8 | 0.8 | 0.2 | 0.2 | 0.1 | 0.7 | 0.5 | 18 | 1 |
 | Ventilation | 0.4 | 0.5 | 0.7 | 0.3 | 0.3 | 3.0 | 0.4 | 0.2 | 19 | 3 |
 | Fire 0-25 km | 0.6 | 0.2 | 0.3 | 0.2 | 0.4 | 0.7 | 0.3 | 0.2 | 20 | 6 |
-| Rain | 0.3 | 0.4 | 0.2 | 0.2 | 0.2 | 0.8 | 0.3 | 0.1 | 21 | 3 |
+| Rain | 0.2 | 0.4 | 0.2 | 0.2 | 0.2 | 0.8 | 0.3 | 0.1 | 21 | 3 |
+
+Mean |SHAP| in µg/m³, haze vs non-haze season, h = 7 (top 10):
+
+| concept | haze | non_haze | ratio |
+|---|---:|---:|---:|
+| PM history | 9.79 | 7.26 | 1.35 |
+| Calendar | 6.34 | 2.73 | 2.32 |
+| Fire 200-400 km | 5.88 | 3.17 | 1.86 |
+| Temperature/radiation | 2.60 | 1.06 | 2.45 |
+| Fire by country | 2.32 | 0.97 | 2.39 |
+| Pressure | 1.58 | 1.16 | 1.36 |
+| Station | 1.33 | 0.79 | 1.70 |
+| Humidity | 1.24 | 0.92 | 1.35 |
+| Fire 100-200 km | 1.19 | 0.60 | 2.00 |
+| ENSO | 1.07 | 0.32 | 3.42 |
 
 ### Test period 2026, final models, coarse groups, h = 1 (%)
 
-|  | Ensemble (Ridge+LightGBM) | LightGBM | LightGBM haze | Ridge |
+| coarse | ensemble | LightGBM | LightGBM haze | Ridge |
 |---|---:|---:|---:|---:|
 | PM2.5 history | 69.8 | 71.3 | 71.9 | 66.7 |
 | Fire | 16.4 | 15.4 | 15.4 | 17.4 |
@@ -514,7 +583,7 @@ Concept share = mean |sum of SHAP values within the concept| as % of the total. 
 
 ### Test period 2026, final models, coarse groups, h = 3 (%)
 
-|  | Ensemble (Ridge+XGBoost) | XGBoost | XGBoost haze | Ridge |
+| coarse | ensemble | XGBoost | XGBoost haze | Ridge |
 |---|---:|---:|---:|---:|
 | PM2.5 history | 48.6 | 53.2 | 52.8 | 42.1 |
 | Fire | 24.0 | 19.7 | 20.0 | 27.8 |
@@ -525,7 +594,7 @@ Concept share = mean |sum of SHAP values within the concept| as % of the total. 
 
 ### Test period 2026, final models, coarse groups, h = 7 (%)
 
-|  | Ensemble (Ridge+RF) | RF | RF haze | Ridge |
+| coarse | ensemble | RF | RF haze | Ridge |
 |---|---:|---:|---:|---:|
 | Fire | 33.5 | 36.3 | 38.8 | 29.8 |
 | PM2.5 history | 33.7 | 36.0 | 34.0 | 30.4 |

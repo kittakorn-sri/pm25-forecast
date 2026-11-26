@@ -258,6 +258,11 @@ def section_shap(L):
     if (d / "rank_agreement.csv").exists():
         L.append("Mean Spearman correlation of concept ranks between tree models: "
                  + ", ".join(f"h={int(h)} {v:.2f}" for h, v in pd.read_csv(d / "rank_agreement.csv").values) + "\n")
+    f = d / "season_abs_coarse.csv"
+    if f.exists():
+        C = pd.read_csv(f).pivot(index="group", columns="h", values=["haze", "non_haze", "ratio"])
+        C.columns = [f"{a} h={b}" for a, b in C.columns]
+        L.append("### Coarse groups, mean |SHAP| in µg/m³, haze (Jan–Apr) vs other months\n\n" + md_table(C, 2) + "\n")
     for h in config.HORIZONS:
         f = d / f"concept_h{h}.csv"
         if f.exists():

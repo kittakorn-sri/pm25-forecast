@@ -5,6 +5,7 @@ on 2019-2024 and explained on 2025.
   shap/concept_h{h}.csv       concept share (%) per model, tree mean and SD, rank, number of predictors
   shap/coarse.csv             six coarse groups, mean of the five tree models
   shap/season_abs_h{h}.csv    mean |SHAP| (µg/m³) by concept in and outside the haze season (tree mean)
+  shap/season_abs_coarse.csv  the same for the six coarse groups
   shap/feature_h{h}.csv       per-predictor share (%) (appendix; correlated predictors split importance)
   shap/ensemble_h{h}.csv      final ensemble vs its two members, coarse and concept level
 Part B (test, after run_final_test.py): the final ensemble trained on 2019-2025 explains Jan-Jun 2026.
@@ -44,7 +45,7 @@ def validation(df, st, horizons, final):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    SH, XV, MV, CI, coarse = {}, {}, {}, {}, {}
+    SH, XV, MV, CI, coarse, season_coarse = {}, {}, {}, {}, {}, {}
     for h in horizons:
         X, y, meta = fe.build(df, st, h, fe.FINAL_GROUPS)
         Xtr, ytr, _ = fe.split(X, y, meta, "train")
@@ -77,6 +78,9 @@ def validation(df, st, horizons, final):
         T = pd.DataFrame(out)
         T["ratio"] = T.haze / T.non_haze
         T.sort_values("haze", ascending=False).round(3).to_csv(OUT / f"season_abs_h{h}.csv", index_label="concept")
+        for name, mask in (("haze", True), ("non_haze", False)):
+            v = [ex.concept_abs(SH[(h, m)][haze_mask(MV[(h, m)]) == mask], "coarse") for m in TREE]
+            season_coarse.setdefault(h, {})[name] = pd.concat(v, axis=1).fillna(0).mean(axis=1)
 
         F = pd.DataFrame({NAMES[m]: ex.importance(SH[(h, m)]) for m in TREE})
         F["mean"], F["concept"] = F.mean(axis=1), fe.concept(F.index)
@@ -90,6 +94,9 @@ def validation(df, st, horizons, final):
                        for lvl in ("coarse", "concept")})
         E.round(3).to_csv(OUT / f"ensemble_h{h}.csv", index_label=["level", "concept"])
 
+    C = pd.concat({h: pd.DataFrame(v) for h, v in season_coarse.items()}, names=["h", "group"])
+    C["ratio"] = C.haze / C.non_haze
+    C.round(3).to_csv(OUT / "season_abs_coarse.csv")
     G = pd.DataFrame(coarse).sort_values(f"h={horizons[0]}", ascending=False)
     G.round(3).to_csv(OUT / "coarse.csv", index_label="group")
     pd.Series({h: CI[h].attrs["spearman"] for h in horizons}, name="mean_spearman_between_trees") \

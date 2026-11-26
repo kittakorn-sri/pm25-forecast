@@ -26,3 +26,4 @@ __pycache__/
 .venv*/
 catboost_info/
 *.log
+results_migrated/

@@ -23,6 +23,7 @@ References: NASA FIRMS, VIIRS S-NPP 375 m Active Fire Product (VNP14IMG),
             doi:10.5067/FIRMS/VIIRS/VNP14IMGT_NRT.002
             Schroeder et al. (2014) doi:10.1016/j.rse.2013.12.008
             NOAA CPC Oceanic Niño Index, https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt
+            (computed from ERSST version 6 since 2026; earlier downloads used version 5)
 """
 import re
 from datetime import date
@@ -217,7 +218,7 @@ def run_enso(db=config.DB, start_year=2015):
     oni = oni[oni.year >= start_year]
     con = dbs.connect(db)
     dbs.ensure_schema(con)
-    sid = dbs.get_source_id(con, "NOAA CPC ONI", "Oceanic Nino Index (ERSSTv5), 3-month running mean", ONI_URL)
+    sid = dbs.get_source_id(con, "NOAA CPC ONI", "Oceanic Nino Index (ERSSTv6 since 2026), 3-month running mean", ONI_URL)
     con.executemany("INSERT OR REPLACE INTO enso_monthly (year, month, oni, source_id) VALUES (?,?,?,?)",
                     [(int(a.year), int(a.month), float(a.oni), sid) for a in oni.itertuples()])
     con.commit()

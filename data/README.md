@@ -18,11 +18,10 @@ data/
 
 Daily mean PM2.5 (µg/m³) for stations 35T, 36T, 37T, 38T, 39T, 40T, 57T, 58T, 67T, 68T, 69T, 70T, 73T, 75T,
 76T, 86T and 92T.
-- Recent years can be downloaded from the historical-data section of the Air4Thai website
-  (air4thai.pcd.go.th).
-- Earlier years (2016–2020) were obtained by a formal data request to the Pollution Control Department.
+All years (2016 onwards) can be downloaded as Excel files from the historical-data section of the Air4Thai
+website (air4thai.pcd.go.th).
 
-The data may not be redistributed, so they are not part of this repository. Each Excel file needs a sheet
+The data belong to the Pollution Control Department and are not redistributed in this repository. Each Excel file needs a sheet
 with a `Date` column and one column per station code. Station 70T was relocated in 2019; only the new site
 (from 1 July 2019) is used.
 

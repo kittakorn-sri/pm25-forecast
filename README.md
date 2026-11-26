@@ -51,7 +51,7 @@ pip install -r requirements.txt
 
 ## 1. Data
 
-The PM2.5 data cannot be redistributed; `data/README.md` explains how to obtain every source.
+The PM2.5 data are not included (download them from Air4Thai); `data/README.md` explains how to obtain every source.
 Build the database with `notebooks/01_build_database.ipynb` (PM2.5 → coordinates → weather → BLH gap fill
 → fires → ONI). The result is `data/pm25.db`.
 
@@ -119,7 +119,7 @@ python experiments/make_report.py
 
 | Data | Source | Licence / access |
 |---|---|---|
-| Daily PM2.5, 17 stations | Pollution Control Department, Thailand (Air4Thai) | on request / Air4Thai website; not redistributed |
+| Daily PM2.5, 17 stations | Pollution Control Department, Thailand (Air4Thai) | free download from the Air4Thai website; not redistributed here |
 | Meteorology | ERA5 and ERA5-Land (Hersbach et al., 2023; Muñoz Sabater, 2019) via Open-Meteo (Zippenfenig, 2023) | CC BY 4.0 |
 | Boundary-layer height 2024 gap | ERA5 single levels, Copernicus Climate Data Store | free account |
 | Active fires | NASA FIRMS, VIIRS S-NPP 375 m (VNP14IMG) | free; MAP_KEY not needed for country files |

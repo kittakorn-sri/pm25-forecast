@@ -44,7 +44,8 @@ results/                 written by the experiments (REPORT.md and figures are t
 
 ## Setup
 
-Python 3.10 or later.
+Python 3.11 or later (required by the pinned NumPy and pandas versions). The results in the paper were
+produced with Python 3.13.14 and the library versions pinned in `requirements.txt`.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -55,7 +56,8 @@ pip install -r requirements.txt
 
 The PM2.5 data are not included (download them from Air4Thai); `data/README.md` explains how to obtain every source.
 Build the database with `notebooks/01_build_database.ipynb` (PM2.5 → coordinates → weather → BLH gap fill
-→ fires → ONI). The result is `data/pm25.db`.
+→ fires → ONI). The result is `data/pm25.db`. The study-area map (Fig. 2) also needs the FIRMS country
+files in `data/raw/firms/` (the fire-density grid is then cached in `results/figures/fire_density.npz`).
 
 Credentials: `fill_blh.py` reads the Copernicus CDS key from `~/.cdsapirc`. Keep that file in your home
 directory; never copy it or any other key into the repository.

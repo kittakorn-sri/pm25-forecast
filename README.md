@@ -1,7 +1,7 @@
 # Explainable multi-horizon PM2.5 forecasting in northern Thailand
 
 Code for the paper *Explainable multi-horizon PM2.5 forecasting in northern Thailand: the role of regional
-and upwind biomass burning* (K. Sriwanna, submitted to *Atmospheric Pollution Research*).
+and upwind biomass burning* (K. Sriwanna, submitted to *Environmental Modelling & Software*).
 
 Daily PM2.5 is forecast at 17 Pollution Control Department (PCD) stations 1, 3 and 7 days ahead from
 information available at issue time: lagged PM2.5, ERA5 / ERA5-Land meteorology, VIIRS active-fire counts
